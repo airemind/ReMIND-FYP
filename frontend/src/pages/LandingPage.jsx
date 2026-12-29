@@ -4,7 +4,6 @@ import {
   FiArrowRight,
   FiCamera,
   FiCheckCircle,
-  FiChevronDown,
   FiHelpCircle,
   FiLock,
   FiMenu,
@@ -27,24 +26,21 @@ const capabilities = [
     accent: 'indigo',
     title: 'Text & Context Reconstruction',
     description:
-      'Conversational memory rebuilding powered by intent classification, entity extraction, and Retrieval-Augmented Generation to connect scattered details into clear stories.',
-    tags: ['LLaMA 3', 'RAG', 'FAISS']
+      'Conversational memory rebuilding powered by intent classification, entity extraction, and Retrieval-Augmented Generation to connect scattered details into clear stories.'
   },
   {
     icon: <FiMic size={22} />,
     accent: 'cyan',
     title: 'Voice & Emotion Understanding',
     description:
-      'Upload voice notes or speak naturally. ReMIND transcribes speech, analyzes tone and emotional cues, and responds with calm, accessible audio clarity.',
-    tags: ['ElevenLabs STT', 'Tone Analysis', 'TTS']
+      'Upload voice notes. ReMIND analyzes tone and emotional cues, and responds with calm, accessible and personlized audio summary.'
   },
   {
     icon: <FiCamera size={22} />,
     accent: 'violet',
-    title: 'Image Restoration & Captioning',
+    title: 'Image & Narrative ',
     description:
-      'Bring faded or blurry photographs back into focus with face restoration and visual context extraction that gently recalls people, places, and moments.',
-    tags: ['Real-ESRGAN', 'GFPGAN', 'BLIP']
+      'Upload photographs to enhance narrative clarity, and extract context. ReMIND weaves visual cues into the memory reconstruction process.'
   }
 ];
 
@@ -160,11 +156,7 @@ const LandingPage = () => {
               {theme === 'light' ? <FiMoon size={18} /> : <FiSun size={18} className="sun-icon" />}
             </button>
 
-            <button
-              type="button"
-              className="landing-btn-ghost"
-              onClick={() => navigate('/login')}
-            >
+            <button type="button" className="landing-btn-ghost" onClick={() => navigate('/login')}>
               Log In
             </button>
 
@@ -234,14 +226,7 @@ const LandingPage = () => {
         {/* HERO SECTION WITH VIDEO */}
         <section className="landing-hero">
           <div className="landing-hero-video-wrap" aria-hidden="true">
-            <video
-              className="landing-hero-video"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-            >
+            <video className="landing-hero-video" autoPlay loop muted playsInline preload="auto">
               <source src="/videos/brain_home_page_video_firefox.mp4" type="video/mp4" />
             </video>
             <div className="landing-hero-overlay" />
@@ -262,7 +247,7 @@ const LandingPage = () => {
 
               <p className="landing-hero-subtitle">
                 ReMIND brings together text, voice, and photography to help individuals living with
-                memory loss rediscover context, comfort, and continuity — beyond simple reminders.
+                memory loss rediscover context, comfort, and continuity, beyond simple reminders.
               </p>
 
               <div className="landing-hero-ctas">
@@ -296,15 +281,6 @@ const LandingPage = () => {
               </div>
             </div>
           </div>
-
-          <button
-            type="button"
-            className="landing-scroll-cue"
-            onClick={() => scrollToSection('overview')}
-            aria-label="Scroll to overview"
-          >
-            <FiChevronDown size={22} />
-          </button>
         </section>
 
         {/* OVERVIEW / PROBLEM & SOLUTION */}
@@ -323,7 +299,7 @@ const LandingPage = () => {
                   milestones. Most digital tools stop at alarms and checklists.
                 </p>
                 <p className="landing-section-desc">
-                  ReMIND takes a gentler, deeper approach — combining conversational intelligence,
+                  ReMIND takes a gentler, deeper approach by combining conversational intelligence,
                   audio understanding, and visual restoration in one unified companion that helps
                   rebuild the story around every moment.
                 </p>
@@ -332,7 +308,9 @@ const LandingPage = () => {
               <div className="landing-comparison-card">
                 <div className="landing-compare-row muted">
                   <span className="compare-badge">Traditional Apps</span>
-                  <p>Alerts, static notes, and calendar checklists that tell you <em>what</em> to do.</p>
+                  <p>
+                    Alerts, static notes, and calendar checklists that tell you <em>what</em> to do.
+                  </p>
                 </div>
                 <div className="landing-compare-divider" />
                 <div className="landing-compare-row active">
@@ -366,7 +344,9 @@ const LandingPage = () => {
           <div className="landing-container">
             <div className="landing-section-header centered">
               <span className="landing-section-label">Core Capabilities</span>
-              <h2 className="landing-section-title">Three intelligent senses, one gentle experience</h2>
+              <h2 className="landing-section-title">
+                Three intelligent senses, one gentle experience
+              </h2>
               <p className="landing-section-desc">
                 Every memory arrives differently. ReMIND processes text, voice, and photographs
                 together so no clue gets left behind.
@@ -443,16 +423,11 @@ const LandingPage = () => {
                   practical multimodal AI can support cognitive healthcare, assisted living, and
                   personal memory preservation.
                 </p>
-                <div className="landing-team-note">
-                  Created by Muhammad Hassan Ashraf, Muhammad Talha Faizan, and Mubashar Tanveer
-                </div>
               </div>
 
               <div className="landing-vision-cta-box">
                 <h3>Ready to explore ReMIND?</h3>
-                <p>
-                  Sign in to continue your journey or create a new account in moments.
-                </p>
+                <p>Sign in to continue your journey or create a new account in moments.</p>
                 <div className="landing-vision-buttons">
                   <button
                     type="button"
@@ -590,26 +565,62 @@ const LandingPage = () => {
                 help users preserve, organize, and reflect on meaningful experiences through
                 intelligent AI assistance.
               </p>
-              <h4>Supported Inputs</h4>
+              <h4>Getting Started</h4>
+              <ul>
+                <li>Create an account and sign in securely.</li>
+                <li>
+                  Share your thoughts, memories, conversations, voice notes, images, or experiences.
+                </li>
+                <li>
+                  Allow ReMIND AI to help reconstruct memories and generate meaningful insights.
+                </li>
+                <li>
+                  Review your memory timeline, conversations, and AI-generated reflections anytime.
+                </li>
+                <li>
+                  Use the platform responsibly and verify important information before making
+                  decisions.
+                </li>
+              </ul>
+              <h4>How to use ReMIND AI?</h4>
               <ul>
                 <li>
-                  <strong>Images:</strong> Upload photographs in <strong>JPG, JPEG, PNG, or WebP</strong>{' '}
-                  format for enhancement, face restoration, and context extraction.
+                  <strong>Supported Images:</strong> You can upload photographs in{' '}
+                  <strong>JPG, JPEG, PNG, or WebP</strong> format. ReMIND analyzes visual cues,
+                  people, clothing, and surroundings to help reconstruct forgotten moments.
                 </li>
                 <li>
-                  <strong>Audio &amp; Voice Notes:</strong> Upload clips in{' '}
-                  <strong>MP3, WAV, or OGG</strong> format for transcription and emotional tone
-                  analysis.
+                  <strong>Supported Audio &amp; Voice Notes:</strong> You can upload voice notes and
+                  audio clips in <strong>MP3, WAV, or OGG</strong> format (including standard
+                  WhatsApp voice notes). The AI transcribes your words and detects emotional tones.
                 </li>
                 <li>
-                  <strong>Documents:</strong> PDF documents are not supported yet.
+                  <strong>Document Uploads:</strong> Please note that{' '}
+                  <strong>PDF documents are not supported yet</strong>.
+                </li>
+                <li>
+                  <strong>Interactive Memory Prompts:</strong> Combine your uploads with specific
+                  questions (e.g., <em>&quot;What do you see in this photo?&quot;</em> or{' '}
+                  <em>&quot;Remind me where this was taken&quot;</em>) to guide memory
+                  reconstruction.
+                </li>
+                <li>
+                  <strong>Personalized Context:</strong> Set up your patient profile with familiar
+                  places, loved ones, and routines to help ReMIND provide accurate, context-aware
+                  memory assistance.
+                </li>
+                <li>
+                  <strong>Memory Timelines:</strong> Access your past conversations, media previews,
+                  and AI-generated reflections anytime from your dashboard.
                 </li>
               </ul>
               <h4>Need Assistance?</h4>
               <p>
-                For questions, feedback, or support, reach out to our team anytime:
+                If you encounter any issues, have questions, or would like to provide feedback,
+                please contact our support team.
               </p>
               <div className="landing-support-email">xremind.3@gmail.com</div>
+              <p className="landing-help-footer-text">Thank you for choosing ReMIND AI.</p>
             </div>
           </div>
         </div>
@@ -619,4 +630,3 @@ const LandingPage = () => {
 };
 
 export default LandingPage;
-
