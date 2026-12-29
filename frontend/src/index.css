@@ -10,6 +10,370 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 
+/* DEFAULT (COSMIC BLUE) THEME GLOBAL */
+
+body.default {
+  background-color: #060a17;
+  color: #f1f5f9;
+}
+
+body.default .dashboard {
+  background: #060a17 !important;
+  color: #f1f5f9;
+}
+
+/* Default Blue: Terms Page */
+body.default .page {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(79, 70, 229, 0.2), transparent 40%),
+    radial-gradient(circle at 88% 85%, rgba(59, 130, 246, 0.14), transparent 42%),
+    #060a17;
+  color: #f1f5f9;
+}
+
+body.default .header {
+  background: rgba(6, 10, 23, 0.85);
+  border-bottom: 1px solid rgba(96, 165, 250, 0.16);
+}
+
+body.default .content {
+  background: transparent;
+}
+
+body.default .terms-list,
+body.default .checkbox {
+  color: #cbd5e1;
+}
+
+body.default .title,
+body.default .link {
+  color: #93c5fd;
+}
+
+body.default .back-home-button {
+  border-color: rgba(148, 163, 184, 0.3);
+  color: #e2e8f0;
+}
+
+body.default .back-home-button:hover {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(96, 165, 250, 0.55);
+}
+
+body.default .theme-toggle-container {
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid rgba(96, 165, 250, 0.2);
+}
+
+body.default .terms-warning {
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  color: #dbeafe;
+}
+
+body.default .terms-warning .highlight {
+  color: #93c5fd;
+}
+
+body.default .login-button {
+  background: linear-gradient(135deg, #4f46e5, #3b82f6);
+  color: #ffffff;
+}
+
+body.default .help-button {
+  background: #0f172a;
+  color: #f1f5f9;
+  border: 1px solid rgba(96, 165, 250, 0.28);
+}
+
+body.default .help-button:hover {
+  background: #3b82f6;
+}
+
+body.default .help-modal {
+  background: #0c1328;
+  border: 1px solid rgba(96, 165, 250, 0.2);
+}
+
+body.default .help-modal-header {
+  border-color: rgba(96, 165, 250, 0.16);
+}
+
+body.default .help-modal-header h3,
+body.default .help-modal-content {
+  color: #e2e8f0;
+}
+
+body.default .help-modal-content h4 {
+  color: #60a5fa;
+}
+
+body.default .close-help {
+  color: #94a3b8;
+}
+
+body.default .support-email {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: rgba(96, 165, 250, 0.3);
+  color: #93c5fd;
+}
+
+/* Default Blue: Sidebar */
+body.default .sidebar {
+  background: #090f24;
+  border-right: 1px solid rgba(96, 165, 250, 0.12);
+  color: #e2e8f0;
+}
+
+body.default .search-box,
+body.default .new-chat-btn,
+body.default .profile-dropdown {
+  background: #101936;
+  color: #f1f5f9;
+  border: 1px solid rgba(96, 165, 250, 0.16);
+}
+
+body.default .search-box input {
+  background-color: transparent;
+  color: #f1f5f9;
+}
+
+body.default .chat-item:hover {
+  background: #131e40;
+}
+
+body.default .chat-item.active {
+  background: rgba(59, 130, 246, 0.2);
+  border-left: 2px solid #60a5fa;
+}
+
+body.default .chat-item input {
+  color: #f1f5f9;
+}
+
+body.default .sidebar-toggle {
+  background-color: #101936;
+  color: #e2e8f0;
+}
+
+body.default .chat-dropdown {
+  background: #0f172a;
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+body.default .chat-dropdown-item {
+  color: #e2e8f0;
+}
+
+body.default .chat-dropdown-item:hover {
+  background: rgba(59, 130, 246, 0.16);
+}
+
+/* Default Blue: Topbar & Profile Dropdown */
+body.default .topbar {
+  background: #090f24;
+  border-bottom: 1px solid rgba(96, 165, 250, 0.14);
+}
+
+body.default .topbar-icon-wrapper {
+  background: #101936;
+  color: #e2e8f0;
+  border: 1px solid rgba(96, 165, 250, 0.18);
+}
+
+body.default .dropdown-item:hover {
+  background: rgba(59, 130, 246, 0.18);
+}
+
+/* Default Blue: Chat Area */
+body.default .chat-title-center {
+  color: #f8fafc;
+}
+
+body.default .chat-welcome-subtitle {
+  color: #94a3b8;
+}
+
+body.default .suggestion-card {
+  background: #0c1328;
+  border-color: rgba(96, 165, 250, 0.16);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+body.default .suggestion-card:hover {
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
+body.default .suggestion-title {
+  color: #f1f5f9;
+}
+
+body.default .suggestion-desc {
+  color: #94a3b8;
+}
+
+body.default .empty-features-hint {
+  color: #64748b;
+}
+
+body.default .message-bubble.assistant {
+  background: #0f172a;
+  color: #f1f5f9;
+  border: 1px solid rgba(96, 165, 250, 0.14);
+}
+
+body.default .file-message a {
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid rgba(96, 165, 250, 0.16);
+}
+
+body.default .thinking-indicator {
+  color: #cbd5e1;
+}
+
+body.default .memory-section {
+  background: #0b1226;
+  border: 1px solid rgba(96, 165, 250, 0.18);
+}
+
+body.default .memory-section p,
+body.default .retrieved-context-list li {
+  color: #e2e8f0;
+}
+
+body.default .memory-section h4 {
+  color: #60a5fa;
+}
+
+body.default .dashboard-disclaimer {
+  color: #94a3b8;
+}
+
+/* Default Blue: Message Input */
+body.default .message-input {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+body.default .message-input-container {
+  border-color: rgba(96, 165, 250, 0.22);
+}
+
+body.default .attachment-menu {
+  background: #0c1328;
+  border: 1px solid rgba(96, 165, 250, 0.2);
+}
+
+body.default .attachment-item,
+body.default .attachment-item-icon,
+body.default .attachment-icon {
+  color: #e2e8f0;
+}
+
+body.default .attachment-item small {
+  color: #94a3b8;
+}
+
+body.default .attachment-item:hover {
+  background: rgba(59, 130, 246, 0.2);
+  color: #ffffff;
+}
+
+body.default .auto-textarea {
+  color: #f1f5f9;
+}
+
+body.default .auto-textarea::placeholder {
+  color: #64748b;
+}
+
+body.default .send-btn.active {
+  background: linear-gradient(135deg, #4f46e5, #3b82f6);
+  color: #ffffff;
+}
+
+body.default .mic-btn {
+  background: #172347;
+  color: #e2e8f0;
+}
+
+/* Default Blue: Modals & Profile Setup */
+body.default .delete-modal,
+body.default .profile-card {
+  background: #0c1328;
+  color: #f1f5f9;
+  border: 1px solid rgba(96, 165, 250, 0.2);
+}
+
+body.default .profile-field input,
+body.default .profile-field select,
+body.default .profile-field textarea {
+  background: #060a17;
+  color: #f1f5f9;
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+body.default .profile-secondary-btn,
+body.default .profile-close-btn {
+  background: #172347;
+  color: #e2e8f0;
+}
+
+/* Default Blue: Admin Portal & Admin Dashboard */
+body.default .admin-login-page,
+body.default .admin-dashboard {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(79, 70, 229, 0.2), transparent 40%),
+    #060a17;
+  color: #f1f5f9;
+}
+
+body.default .admin-login-container p,
+body.default .admin-header p {
+  color: #94a3b8;
+}
+
+body.default .admin-login-input {
+  background: #0c1328;
+  border: 1px solid rgba(96, 165, 250, 0.22);
+  color: #f1f5f9;
+}
+
+body.default .admin-login-btn {
+  background: linear-gradient(135deg, #4f46e5, #3b82f6);
+}
+
+body.default .analytics-card,
+body.default .panel-card,
+body.default .graph-modal {
+  background: #0c1328;
+  border: 1px solid rgba(96, 165, 250, 0.16);
+  color: #f1f5f9;
+}
+
+body.default th {
+  background: #101936;
+  color: #f1f5f9;
+}
+
+body.default td {
+  border-top: 1px solid rgba(96, 165, 250, 0.12);
+  color: #cbd5e1;
+}
+
+body.default tbody tr:hover {
+  background: rgba(59, 130, 246, 0.08);
+}
+
+body.default .view-more-btn,
+body.default .close-modal-btn {
+  background: #101936;
+  color: #f1f5f9;
+}
+
 /* DARK MODE GLOBAL */
 
 body.dark {

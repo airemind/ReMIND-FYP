@@ -10,6 +10,7 @@ import {
   FiMessageSquare,
   FiMic,
   FiMoon,
+  FiSettings,
   FiShield,
   FiSun,
   FiUsers,
@@ -110,7 +111,7 @@ const LandingPage = () => {
     }
   };
 
-  const navIsDarkSurface = !scrolled || theme === 'dark';
+  const navIsDarkSurface = !scrolled || theme === 'dark' || theme === 'default';
 
   return (
     <div className={`landing-page ${showHelp ? 'landing-blur-active' : ''}`}>
@@ -150,8 +151,19 @@ const LandingPage = () => {
             <button
               type="button"
               className="landing-theme-btn"
+              onClick={() => navigate('/settings')}
+              aria-label="Open Settings"
+              title="Settings"
+            >
+              <FiSettings size={18} />
+            </button>
+
+            <button
+              type="button"
+              className="landing-theme-btn"
               onClick={toggleTheme}
-              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+              aria-label={`Switch theme (current: ${theme})`}
+              title={`Theme: ${theme}`}
             >
               {theme === 'light' ? <FiMoon size={18} /> : <FiSun size={18} className="sun-icon" />}
             </button>
@@ -451,7 +463,7 @@ const LandingPage = () => {
             <div className="landing-footer-brand">
               <div className="landing-footer-logo">
                 <img
-                  src={theme === 'dark' ? logoDark : logoLight}
+                  src={theme === 'light' ? logoLight : logoDark}
                   alt="ReMIND Logo"
                   className="landing-footer-logo-img"
                 />
@@ -497,6 +509,9 @@ const LandingPage = () => {
                 </li>
                 <li>
                   <Link to="/login">Log In</Link>
+                </li>
+                <li>
+                  <Link to="/settings">Settings</Link>
                 </li>
                 <li>
                   <button type="button" onClick={() => setShowHelp(true)}>

@@ -13,7 +13,8 @@
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-body.dark .landing-page {
+body.dark .landing-page,
+body.default .landing-page {
   background-color: #070b18;
   color: #f1f5f9;
 }
@@ -61,7 +62,8 @@ body.dark .landing-page {
   color: #0f172a;
 }
 
-body.dark .landing-navbar.scrolled {
+body.dark .landing-navbar.scrolled,
+body.default .landing-navbar.scrolled {
   background: rgba(7, 11, 24, 0.86);
   border-bottom: 1px solid rgba(148, 163, 184, 0.14);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
@@ -113,7 +115,8 @@ body.dark .landing-navbar.scrolled {
   color: transparent;
 }
 
-body.dark .landing-navbar.scrolled .landing-logo-text {
+body.dark .landing-navbar.scrolled .landing-logo-text,
+body.default .landing-navbar.scrolled .landing-logo-text {
   background: linear-gradient(135deg, #818cf8, #60a5fa);
   -webkit-background-clip: text;
   background-clip: text;
@@ -338,7 +341,8 @@ body.dark .landing-navbar.scrolled .landing-nav-links button:hover {
   opacity: 0.45;
 }
 
-body.dark .landing-hero-bottom-fade {
+body.dark .landing-hero-bottom-fade,
+body.default .landing-hero-bottom-fade {
   opacity: 1;
 }
 
@@ -521,7 +525,8 @@ body.dark .landing-hero-bottom-fade {
   background: #f5f7ff;
 }
 
-body.dark .landing-section-alt {
+body.dark .landing-section-alt,
+body.default .landing-section-alt {
   background: #0c1226;
 }
 
@@ -546,7 +551,8 @@ body.dark .landing-section-alt {
   margin-bottom: 14px;
 }
 
-body.dark .landing-section-label {
+body.dark .landing-section-label,
+body.default .landing-section-label {
   color: #818cf8;
 }
 
@@ -563,7 +569,8 @@ body.dark .landing-section-label {
   color: #0f172a;
 }
 
-body.dark .landing-section-title {
+body.dark .landing-section-title,
+body.default .landing-section-title {
   color: #f8fafc;
 }
 
@@ -574,7 +581,8 @@ body.dark .landing-section-title {
   color: transparent;
 }
 
-body.dark .landing-accent-text {
+body.dark .landing-accent-text,
+body.default .landing-accent-text {
   background: linear-gradient(120deg, #818cf8, #60a5fa);
   -webkit-background-clip: text;
   background-clip: text;
@@ -588,7 +596,8 @@ body.dark .landing-accent-text {
   color: #475569;
 }
 
-body.dark .landing-section-desc {
+body.dark .landing-section-desc,
+body.default .landing-section-desc {
   color: #94a3b8;
 }
 
@@ -609,7 +618,8 @@ body.dark .landing-section-desc {
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.06);
 }
 
-body.dark .landing-comparison-card {
+body.dark .landing-comparison-card,
+body.default .landing-comparison-card {
   background: #0f172a;
   border-color: rgba(148, 163, 184, 0.16);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
@@ -626,7 +636,8 @@ body.dark .landing-comparison-card {
   color: #475569;
 }
 
-body.dark .landing-compare-row p {
+body.dark .landing-compare-row p,
+body.default .landing-compare-row p {
   color: #cbd5e1;
 }
 
@@ -635,7 +646,8 @@ body.dark .landing-compare-row p {
   font-weight: 500;
 }
 
-body.dark .landing-compare-row.active p {
+body.dark .landing-compare-row.active p,
+body.default .landing-compare-row.active p {
   color: #f8fafc;
 }
 
@@ -649,7 +661,8 @@ body.dark .landing-compare-row.active p {
   color: #64748b;
 }
 
-body.dark .compare-badge {
+body.dark .compare-badge,
+body.default .compare-badge {
   background: rgba(148, 163, 184, 0.12);
   color: #94a3b8;
 }
@@ -659,7 +672,8 @@ body.dark .compare-badge {
   color: #4f46e5;
 }
 
-body.dark .compare-badge.highlight {
+body.dark .compare-badge.highlight,
+body.default .compare-badge.highlight {
   background: rgba(99, 102, 241, 0.22);
   color: #c7d2fe;
 }
@@ -670,7 +684,8 @@ body.dark .compare-badge.highlight {
   background: #e2e8f0;
 }
 
-body.dark .landing-compare-divider {
+body.dark .landing-compare-divider,
+body.default .landing-compare-divider {
   background: rgba(148, 163, 184, 0.16);
 }
 
@@ -684,7 +699,8 @@ body.dark .landing-compare-divider {
   text-align: center;
 }
 
-body.dark .landing-stat-row {
+body.dark .landing-stat-row,
+body.default .landing-stat-row {
   border-top-color: rgba(148, 163, 184, 0.16);
 }
 
@@ -695,7 +711,8 @@ body.dark .landing-stat-row {
   color: #4f46e5;
 }
 
-body.dark .landing-stat-row strong {
+body.dark .landing-stat-row strong,
+body.default .landing-stat-row strong {
   color: #818cf8;
 }
 
@@ -704,7 +721,8 @@ body.dark .landing-stat-row strong {
   color: #64748b;
 }
 
-body.dark .landing-stat-row span {
+body.dark .landing-stat-row span,
+body.default .landing-stat-row span {
   color: #94a3b8;
 }
 
@@ -726,7 +744,8 @@ body.dark .landing-stat-row span {
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
-body.dark .landing-feature-card {
+body.dark .landing-feature-card,
+body.default .landing-feature-card {
   background: #10182e;
   border-color: rgba(148, 163, 184, 0.14);
 }
@@ -788,7 +807,8 @@ body.dark .landing-feature-icon.violet {
   color: #0f172a;
 }
 
-body.dark .landing-feature-card h3 {
+body.dark .landing-feature-card h3,
+body.default .landing-feature-card h3 {
   color: #f8fafc;
 }
 
@@ -800,7 +820,8 @@ body.dark .landing-feature-card h3 {
   flex: 1;
 }
 
-body.dark .landing-feature-card p {
+body.dark .landing-feature-card p,
+body.default .landing-feature-card p {
   color: #94a3b8;
 }
 
@@ -819,7 +840,8 @@ body.dark .landing-feature-card p {
   color: #475569;
 }
 
-body.dark .landing-tag {
+body.dark .landing-tag,
+body.default .landing-tag {
   background: rgba(148, 163, 184, 0.12);
   color: #cbd5e1;
 }
@@ -833,7 +855,8 @@ body.dark .landing-tag {
   border-top: 1px solid #e2e8f0;
 }
 
-body.dark .landing-pillars-grid {
+body.dark .landing-pillars-grid,
+body.default .landing-pillars-grid {
   border-top-color: rgba(148, 163, 184, 0.14);
 }
 
@@ -867,7 +890,8 @@ body.dark .landing-pillar-icon {
   color: #0f172a;
 }
 
-body.dark .landing-pillar h4 {
+body.dark .landing-pillar h4,
+body.default .landing-pillar h4 {
   color: #f1f5f9;
 }
 
@@ -878,7 +902,8 @@ body.dark .landing-pillar h4 {
   color: #64748b;
 }
 
-body.dark .landing-pillar p {
+body.dark .landing-pillar p,
+body.default .landing-pillar p {
   color: #94a3b8;
 }
 
@@ -898,7 +923,8 @@ body.dark .landing-pillar p {
   background: #ffffff;
 }
 
-body.dark .landing-step-card {
+body.dark .landing-step-card,
+body.default .landing-step-card {
   background: #0f172a;
   border-color: rgba(148, 163, 184, 0.15);
 }
@@ -935,7 +961,8 @@ body.dark .landing-step-number {
   color: #475569;
 }
 
-body.dark .landing-step-card p {
+body.dark .landing-step-card p,
+body.default .landing-step-card p {
   color: #94a3b8;
 }
 
@@ -1011,7 +1038,8 @@ body.dark .landing-step-card p {
   color: #475569;
 }
 
-body.dark .landing-footer {
+body.dark .landing-footer,
+body.default .landing-footer {
   background: #040712;
   border-top-color: rgba(148, 163, 184, 0.14);
   color: #94a3b8;
@@ -1034,7 +1062,8 @@ body.dark .landing-footer {
   color: #0f172a;
 }
 
-body.dark .landing-footer-logo {
+body.dark .landing-footer-logo,
+body.default .landing-footer-logo {
   color: #f8fafc;
 }
 
@@ -1059,7 +1088,8 @@ body.dark .landing-footer-logo {
   color: #0f172a;
 }
 
-body.dark .landing-footer-col h4 {
+body.dark .landing-footer-col h4,
+body.default .landing-footer-col h4 {
   color: #e2e8f0;
 }
 
@@ -1100,7 +1130,8 @@ body.dark .landing-footer-col button:hover {
   color: #4f46e5 !important;
 }
 
-body.dark .footer-terms-link {
+body.dark .footer-terms-link,
+body.default .footer-terms-link {
   color: #93c5fd !important;
 }
 
@@ -1120,7 +1151,8 @@ body.dark .footer-terms-link {
   font-size: 0.88rem;
 }
 
-body.dark .landing-footer-bottom {
+body.dark .landing-footer-bottom,
+body.default .landing-footer-bottom {
   border-top-color: rgba(148, 163, 184, 0.14);
 }
 
@@ -1184,7 +1216,8 @@ body.dark .landing-footer-bottom-links button:hover {
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
 }
 
-body.dark .landing-help-modal {
+body.dark .landing-help-modal,
+body.default .landing-help-modal {
   background: #0f172a;
   color: #f1f5f9;
   border: 1px solid rgba(148, 163, 184, 0.2);
@@ -1224,7 +1257,8 @@ body.dark .landing-help-header {
   color: #334155;
 }
 
-body.dark .landing-help-body {
+body.dark .landing-help-body,
+body.default .landing-help-body {
   color: #cbd5e1;
 }
 
@@ -1263,7 +1297,8 @@ body.dark .landing-help-body h4 {
   font-weight: 500;
 }
 
-body.dark .landing-support-email {
+body.dark .landing-support-email,
+body.default .landing-support-email {
   background: rgba(99, 102, 241, 0.18);
   color: #c7d2fe;
 }

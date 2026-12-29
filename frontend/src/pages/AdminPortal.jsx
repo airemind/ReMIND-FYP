@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { FiMoon, FiSun } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
 
 import { useTheme } from '../context/ThemeContext';
@@ -13,9 +12,9 @@ import '../styles/AdminPortal.css';
 const AdminPortal = () => {
   const navigate = useNavigate();
 
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
 
-  const logo = theme === 'dark' ? logoDark : logoLight;
+  const logo = theme === 'light' ? logoLight : logoDark;
 
   const [adminId, setAdminId] = useState('');
 
@@ -68,16 +67,6 @@ const AdminPortal = () => {
 
   return (
     <div className="admin-login-page">
-      {/* THEME */}
-
-      <div className="admin-login-theme-toggle" onClick={toggleTheme}>
-        {theme === 'light' ? (
-          <FiMoon className="admin-login-theme-icon" />
-        ) : (
-          <FiSun className="admin-login-theme-icon sun" />
-        )}
-      </div>
-
       {/* CONTAINER */}
 
       <div className="admin-login-container">

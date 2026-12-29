@@ -1,7 +1,9 @@
 import { GoogleLogin } from '@react-oauth/google';
 import { useState } from 'react';
-import { FiMoon, FiSun, FiUser } from 'react-icons/fi';
+import { FiArrowLeft, FiEye, FiEyeOff } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
+import logoDark from '../assets/images/logo-dark.png';
+import logoLight from '../assets/images/logo-light.png';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import '../styles/Login.css';
@@ -9,11 +11,14 @@ import '../styles/Login.css';
 const Login = () => {
   const navigate = useNavigate();
   const { login, loginWithGoogle } = useAuth();
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  const logo = theme === 'light' ? logoLight : logoDark;
 
   /* NORMAL LOGIN */
 
@@ -38,7 +43,9 @@ const Login = () => {
       console.error(error);
 
       if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
-        setError('Server took too long to respond. The free-tier server was likely asleep—please click Login again now.');
+        setError(
+          'Server took too long to respond. The free-tier server was likely asleep, please click Login again now.'
+        );
       } else {
         setError(error?.response?.data?.detail || error.message || 'Login failed.');
       }
@@ -74,88 +81,89 @@ const Login = () => {
 
   return (
     <div className="login-page">
-      {/* THEME */}
+      <div className="auth-shell">
+        <button type="button" className="auth-back-link" onClick={() => navigate('/')}>
+          <FiArrowLeft size={16} />
+          <span>Back to Home</span>
+        </button>
 
-      <div className="login-theme-toggle" onClick={toggleTheme}>
-        {theme === 'light' ? (
-          <FiMoon className="login-theme-icon" />
-        ) : (
-          <FiSun className="login-theme-icon sun" />
-        )}
-      </div>
+        <div className="login-card">
+          <div className="auth-brand" onClick={() => navigate('/')}>
+            <img src={logo} alt="ReMIND Logo" className="auth-logo-img" />
+            <span className="auth-logo-text">ReMIND</span>
+          </div>
 
-      {/* CARD */}
+          <h1 className="auth-heading">Welcome back</h1>
+          <p className="auth-subheading">Sign in to continue to your memory workspace.</p>
 
-      <div className="login-card">
-        {/* AVATAR */}
+          <form className="login-form" onSubmit={handleLogin}>
+            <div className="auth-field">
+              <label htmlFor="login-email">Email or Username</label>
+              <input
+                id="login-email"
+                type="text"
+                className="login-input"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
 
-        <div className="login-avatar">
-          <FiUser className="avatar-icon" />
+            <div className="auth-field">
+              <label htmlFor="login-password">Password</label>
+              <div className="password-input-wrapper">
+                <input
+                  id="login-password"
+                  type={showPassword ? 'text' : 'password'}
+                  className="login-input password-input"
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+                <button
+                  type="button"
+                  className="password-toggle-btn"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <FiEyeOff /> : <FiEye />}
+                </button>
+              </div>
+            </div>
+
+            {error && <p className="login-error">{error}</p>}
+
+            <button type="submit" className="login-primary-btn" disabled={loading}>
+              {loading ? 'Logging in...' : 'Sign In'}
+            </button>
+
+            {loading && (
+              <p className="auth-wake-note">
+                Free-tier servers sleep after inactivity. Waking up may take ~45 to 60s.
+              </p>
+            )}
+          </form>
+
+          <div className="login-divider">
+            <span>or continue with</span>
+          </div>
+
+          <div className="google-login-btn">
+            <GoogleLogin
+              onSuccess={handleGoogleLogin}
+              onError={() => setError('Google login failed.')}
+              theme={theme === 'light' ? 'outline' : 'filled_black'}
+              shape="pill"
+            />
+          </div>
+
+          <p className="login-footer">
+            Don&apos;t have an account?{' '}
+            <span className="signup-link" onClick={() => navigate('/signup')}>
+              Create one
+            </span>
+          </p>
         </div>
-
-        {/* FORM */}
-
-        <form className="login-form" onSubmit={handleLogin}>
-          {/* USERNAME */}
-
-          <input
-            type="text"
-            className="login-input"
-            placeholder="Email or Username"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-
-          {/* PASSWORD */}
-
-          <input
-            type="password"
-            className="login-input"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-
-          {/* ERROR */}
-
-          {error && <p className="login-error">{error}</p>}
-
-          {/* LOGIN */}
-
-          <button type="submit" className="login-primary-btn" disabled={loading}>
-            {loading ? 'Logging in...' : 'Login'}
-          </button>
-
-          {loading && (
-            <p style={{ fontSize: '12px', color: '#6b7280', marginTop: '10px', textAlign: 'center' }}>
-              Free-tier servers sleep after inactivity. Waking up may take ~45–60s...
-            </p>
-          )}
-        </form>
-
-        {/* DIVIDER */}
-
-        <div className="login-divider">
-          <span></span>
-        </div>
-
-        {/* GOOGLE */}
-
-        <div className="google-login-btn">
-          <GoogleLogin
-            onSuccess={handleGoogleLogin}
-            onError={() => setError('Google login failed.')}
-          />
-        </div>
-
-        {/* FOOTER */}
-
-        <p className="login-footer">
-          Don&apos;t have an account?{' '}
-          <span className="signup-link" onClick={() => navigate('/signup')}>
-            <u>Sign Up here</u>
-          </span>
-        </p>
       </div>
     </div>
   );

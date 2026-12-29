@@ -20,7 +20,7 @@ const TermsConditions = () => {
         <header className="header">
           <div className="logo" onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
             <img
-              src={theme === 'dark' ? logoDark : logoLight}
+              src={theme === 'light' ? logoLight : logoDark}
               alt="ReMIND Logo"
               className="logo-image"
             />

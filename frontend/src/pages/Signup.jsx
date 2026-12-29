@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { FiEye, FiEyeOff, FiMoon, FiSun } from 'react-icons/fi';
+import { FiArrowLeft, FiEye, FiEyeOff } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
 import ProfileSetup from '../components/ProfileSetup';
-import logo from '../assets/images/logo-light.png';
+import logoDark from '../assets/images/logo-dark.png';
+import logoLight from '../assets/images/logo-light.png';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { checkAvailability, signupUser } from '../middleware/authMiddleware';
@@ -12,7 +13,7 @@ import '../styles/Signup.css';
 const Signup = () => {
   const navigate = useNavigate();
 
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
   const { login } = useAuth();
   const [pendingPatientData, setPendingPatientData] = useState(null);
   const [showProfileSetup, setShowProfileSetup] = useState(false);
@@ -22,6 +23,8 @@ const Signup = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  const logo = theme === 'light' ? logoLight : logoDark;
 
   /* SIGN UP */
 
@@ -53,13 +56,11 @@ const Signup = () => {
         role: 'patient'
       };
 
-      // 1. Verify email & username availability on backend BEFORE showing profile
       await checkAvailability({
         email: userData.email,
         username: userData.username
       });
 
-      // 2. Security & availability checks passed -> show profile setup questions
       setPendingPatientData(userData);
       setShowProfileSetup(true);
     } catch (error) {
@@ -82,16 +83,13 @@ const Signup = () => {
     try {
       setLoading(true);
 
-      // 1. Create account
       await signupUser(pendingPatientData);
 
-      // 2. Log in
       await login({
         username: pendingPatientData.email,
         password: pendingPatientData.password
       });
 
-      // 3. Save patient profile
       await saveProfileSetup(profileData);
 
       setShowProfileSetup(false);
@@ -114,8 +112,6 @@ const Signup = () => {
     }
   };
 
-  /* CLOSE PROFILE POPUP */
-
   const handleProfileClose = () => {
     setShowProfileSetup(false);
     setPendingPatientData(null);
@@ -124,109 +120,96 @@ const Signup = () => {
   return (
     <>
       <div className="signup-page">
-        {/* THEME */}
+        <div className="auth-shell">
+          <button type="button" className="auth-back-link" onClick={() => navigate('/')}>
+            <FiArrowLeft size={16} />
+            <span>Back to Home</span>
+          </button>
 
-        <div className="signup-theme-toggle" onClick={toggleTheme}>
-          {theme === 'light' ? (
-            <FiMoon className="signup-theme-icon" />
-          ) : (
-            <FiSun className="signup-theme-icon sun" />
-          )}
-        </div>
+          <div className="signup-card">
+            <div className="auth-brand" onClick={() => navigate('/')}>
+              <img src={logo} alt="ReMIND Logo" className="auth-logo-img" />
+              <span className="auth-logo-text">ReMIND</span>
+            </div>
 
-        {/* CARD */}
+            <h1 className="auth-heading">Create your account</h1>
+            <p className="auth-subheading">Start preserving and reconstructing meaningful memories.</p>
 
-        <div className="signup-card">
-          {/* LOGO */}
+            <form className="signup-form" onSubmit={handleSignup}>
+              <div className="auth-field">
+                <label htmlFor="signup-username">Username</label>
+                <input
+                  id="signup-username"
+                  type="text"
+                  className="signup-input"
+                  placeholder="Choose a username"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                />
+              </div>
 
-          <div className="signup-logo">
-            <img src={logo} alt="ReMIND Logo" />
-          </div>
+              <div className="auth-field">
+                <label htmlFor="signup-email">Email</label>
+                <input
+                  id="signup-email"
+                  type="email"
+                  className="signup-input"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
 
-          {/* FORM */}
+              <div className="auth-field">
+                <label htmlFor="signup-password">Password</label>
+                <div className="password-input-wrapper">
+                  <input
+                    id="signup-password"
+                    type={showPassword ? 'text' : 'password'}
+                    className="signup-input password-input"
+                    placeholder="Create a strong password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
 
-          <form className="signup-form" onSubmit={handleSignup}>
-            {/* USERNAME */}
+                  <button
+                    type="button"
+                    className="password-toggle-btn"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  >
+                    {showPassword ? <FiEyeOff /> : <FiEye />}
+                  </button>
+                </div>
+              </div>
 
-            <input
-              type="text"
-              className="signup-input"
-              placeholder="Username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-            />
+              <div className="password-requirements">
+                <div className="password-requirements-title">Password Requirements</div>
+                <ul>
+                  <li>Minimum 8 characters</li>
+                  <li>At least 1 uppercase letter (A-Z)</li>
+                  <li>At least 1 lowercase letter (a-z)</li>
+                  <li>At least 1 number (0-9)</li>
+                  <li>At least 1 special character (!@#$%^&amp;*)</li>
+                </ul>
+              </div>
 
-            {/* EMAIL */}
+              {error && <p className="signup-error">{error}</p>}
 
-            <input
-              type="email"
-              className="signup-input"
-              placeholder="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-
-            {/* PASSWORD */}
-
-            <div className="password-input-wrapper">
-              <input
-                type={showPassword ? 'text' : 'password'}
-                className="signup-input password-input"
-                placeholder="Password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-
-              <button
-                type="button"
-                className="password-toggle-btn"
-                onClick={() => setShowPassword((prev) => !prev)}
-              >
-                {showPassword ? <FiEyeOff /> : <FiEye />}
+              <button type="submit" className="signup-primary-btn" disabled={loading}>
+                {loading ? 'Creating Account...' : 'Create Account'}
               </button>
-            </div>
+            </form>
 
-            {/* PASSWORD REQUIREMENTS */}
-
-            <div className="password-requirements">
-              <div className="password-requirements-title">Password Requirements</div>
-
-              <ul>
-                <li>Minimum 8 characters</li>
-
-                <li>At least 1 uppercase letter (A-Z)</li>
-
-                <li>At least 1 lowercase letter (a-z)</li>
-
-                <li>At least 1 number (0-9)</li>
-
-                <li>At least 1 special character (!@#$%^&*)</li>
-              </ul>
-            </div>
-
-            {/* ERROR */}
-
-            {error && <p className="signup-error">{error}</p>}
-
-            {/* SIGN UP */}
-
-            <button type="submit" className="signup-primary-btn" disabled={loading}>
-              {loading ? 'Creating Account...' : 'Sign Up'}
-            </button>
-          </form>
-
-          {/* FOOTER */}
-
-          <p className="signup-footer">
-            Already have an account?{' '}
-            <span className="signup-link" onClick={() => navigate('/login')}>
-              <u>Login</u>
-            </span>
-          </p>
+            <p className="signup-footer">
+              Already have an account?{' '}
+              <span className="signup-link" onClick={() => navigate('/login')}>
+                Sign In
+              </span>
+            </p>
+          </div>
         </div>
       </div>
-
-      {/* PROFILE SETUP */}
 
       {showProfileSetup && (
         <ProfileSetup onComplete={handleProfileComplete} onClose={handleProfileClose} />
