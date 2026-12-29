@@ -4,15 +4,12 @@ import { useTheme } from '../context/ThemeContext';
 import '../styles/TermsConditions.css';
 import logoLight from '../assets/images/logo-light.png';
 import logoDark from '../assets/images/logo-dark.png';
-import { FiMoon, FiSun, FiHelpCircle, FiArrowLeft } from 'react-icons/fi';
+import { FiArrowLeft, FiHelpCircle } from 'react-icons/fi';
 
 const TermsConditions = () => {
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
   const navigate = useNavigate();
   const [showHelp, setShowHelp] = useState(false);
-  const handleAccept = () => {
-    navigate('/login');
-  };
 
   return (
     <>
@@ -24,58 +21,66 @@ const TermsConditions = () => {
               alt="ReMIND Logo"
               className="logo-image"
             />
-
             <span className="logo-text">ReMIND</span>
           </div>
 
           <div className="header-actions">
-            <button
-              type="button"
-              className="back-home-button"
-              onClick={() => navigate('/')}
-            >
+            <button type="button" className="back-home-button" onClick={() => navigate('/')}>
               <FiArrowLeft size={16} />
               <span>Home</span>
             </button>
-            <div className="theme-toggle-container" onClick={toggleTheme}>
-              {theme === 'light' ? (
-                <FiMoon className="theme-toggle-icon" />
-              ) : (
-                <FiSun className="theme-toggle-icon sun" />
-              )}
-            </div>
           </div>
         </header>
+
         <main className="content">
-          <h2 className="title center-title">Terms & Conditions</h2>
-          <ol className="terms-list centered-list">
-            <li>User must login to start using the app.</li>
-            <li>
-              Please cooperate what you are required to perform. If you are new
-              <span className="link" onClick={() => navigate('/signup')}>
-                <u>
-                  <b>Get Started</b>
-                </u>
-              </span>{' '}
-              here.
-            </li>
-            <li>We apologize in advance if you face any inconvenience, as this is beta version.</li>
-            <li>Your personal information will be fully secured and end-to-end encrypted.</li>
-            <li>AI can make mistakes, please double check before reaching any final conclusion.</li>
-          </ol>
-          <div className="terms-warning">
-            By using our product, you hereby accept our above mentioned
-            <span className="highlight"> Terms & Conditions</span>.
+          <div className="terms-card">
+            <span className="terms-eyebrow">Legal &amp; Guidelines</span>
+            <h1 className="title">Terms &amp; Conditions</h1>
+            <p className="terms-subtitle">
+              Please review the following terms carefully before using the ReMIND platform.
+            </p>
+
+            <ol className="terms-list">
+              <li>
+                <span>User must log in to start using the app.</span>
+              </li>
+              <li>
+                <span>
+                  Please cooperate with the steps required during your session. If you are new,{' '}
+                  <span className="link" onClick={() => navigate('/signup')}>
+                    Get Started
+                  </span>{' '}
+                  here.
+                </span>
+              </li>
+              <li>
+                <span>
+                  We apologize in advance if you face any inconvenience, as this is a beta version.
+                </span>
+              </li>
+              <li>
+                <span>Your personal information is secured and end-to-end encrypted.</span>
+              </li>
+              <li>
+                <span>
+                  AI can make mistakes, please double check before reaching any final conclusion.
+                </span>
+              </li>
+            </ol>
+
+            <div className="terms-warning">
+              By using our product, you hereby accept our above mentioned{' '}
+              <span className="highlight">Terms &amp; Conditions</span>.
+            </div>
           </div>
-          <button className="login-button bottom-login" onClick={handleAccept}>
-            Continue to Login
-          </button>
         </main>
+
         <div className="help-button" onClick={() => setShowHelp(true)}>
           <FiHelpCircle size={18} />
           <span>Need Help?</span>
         </div>
       </div>
+
       {showHelp && (
         <div className="help-overlay" onClick={() => setShowHelp(false)}>
           <div className="help-modal" onClick={(e) => e.stopPropagation()}>
@@ -116,7 +121,7 @@ const TermsConditions = () => {
                   people, clothing, and surroundings to help reconstruct forgotten moments.
                 </li>
                 <li>
-                  <strong>Supported Audio & Voice Notes:</strong> You can upload voice notes and
+                  <strong>Supported Audio &amp; Voice Notes:</strong> You can upload voice notes and
                   audio clips in <strong>MP3, WAV, or OGG</strong> format (including standard
                   WhatsApp voice notes). The AI transcribes your words and detects emotional tones.
                 </li>
@@ -126,8 +131,9 @@ const TermsConditions = () => {
                 </li>
                 <li>
                   <strong>Interactive Memory Prompts:</strong> Combine your uploads with specific
-                  questions (e.g., <em>"What do you see in this photo?"</em> or{' '}
-                  <em>"Remind me where this was taken"</em>) to guide memory reconstruction.
+                  questions (e.g., <em>&quot;What do you see in this photo?&quot;</em> or{' '}
+                  <em>&quot;Remind me where this was taken&quot;</em>) to guide memory
+                  reconstruction.
                 </li>
                 <li>
                   <strong>Personalized Context:</strong> Set up your patient profile with familiar
@@ -153,4 +159,5 @@ const TermsConditions = () => {
     </>
   );
 };
+
 export default TermsConditions;
