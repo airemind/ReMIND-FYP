@@ -171,6 +171,14 @@ body.default .chat-dropdown-item:hover {
   background: rgba(59, 130, 246, 0.16);
 }
 
+body.default .chat-dropdown-item.danger {
+  color: #f87171;
+}
+
+body.default .chat-dropdown-item.danger:hover {
+  background: rgba(239, 68, 68, 0.15);
+}
+
 /* Default Blue: Topbar & Profile Dropdown */
 body.default .topbar {
   background: #090f24;
