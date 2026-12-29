@@ -1,8 +1,15 @@
-from fastapi import APIRouter, Depends, HTTPException
+import re
+from datetime import datetime, timedelta, timezone
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
-from jose import jwt
+from jose import JWTError, jwt
 from app.database.db import SessionLocal
 from app.config.settings import settings
+from app.auth.password_manager import hash_password
+from app.services.email_service import (
+    send_password_changed_notification,
+    send_password_reset_email,
+)
 from app.schemas.user_schema import (
     UserRegister,
     UserLogin,
@@ -90,3 +97,99 @@ def logout(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)):
     invalidate_session(db, session_id)
 
     return {"message": "Logged out successfully"}
+
+
+PASSWORD_REGEX = re.compile(r"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$")
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: str
+
+
+class ResetPasswordRequest(BaseModel):
+    token: str
+    new_password: str
+
+
+# FORGOT PASSWORD
+@router.post("/forgot-password")
+def forgot_password(
+    data: ForgotPasswordRequest,
+    request: Request,
+    db: Session = Depends(get_db),
+):
+    email = data.email.strip().lower()
+    user = get_user_by_email(db, email)
+
+    # Always return a generic message so account existence is not exposed
+    generic_message = (
+        "If an account exists with that email, a password reset link has been sent."
+    )
+
+    if not user:
+        return {"message": generic_message, "email_sent": False}
+
+    expire = datetime.now(timezone.utc) + timedelta(minutes=30)
+    reset_token = jwt.encode(
+        {
+            "sub": str(user.id),
+            "email": user.email,
+            "type": "password_reset",
+            "exp": expire,
+        },
+        settings.SECRET_KEY,
+        algorithm=settings.ALGORITHM,
+    )
+
+    origin = (
+        request.headers.get("origin")
+        or settings.REACT_BASE_URL
+        or settings.REACT_BASE_URL_ALTERNATIVE
+        or "http://localhost:3000"
+    ).rstrip("/")
+    reset_link = f"{origin}/reset-password?token={reset_token}"
+
+    email_sent = send_password_reset_email(
+        to_email=user.email,
+        username=user.username,
+        reset_link=reset_link,
+    )
+
+    return {"message": generic_message, "email_sent": email_sent}
+
+
+# RESET PASSWORD
+@router.post("/reset-password")
+def reset_password(data: ResetPasswordRequest, db: Session = Depends(get_db)):
+    try:
+        payload = jwt.decode(
+            data.token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM]
+        )
+    except JWTError:
+        raise HTTPException(
+            status_code=400, detail="Invalid or expired password reset link."
+        )
+
+    if payload.get("type") != "password_reset":
+        raise HTTPException(status_code=400, detail="Invalid password reset token.")
+
+    email = payload.get("email")
+    user = get_user_by_email(db, email) if email else None
+    if not user:
+        raise HTTPException(status_code=404, detail="User account not found.")
+
+    if not PASSWORD_REGEX.match(data.new_password):
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "Password must be at least 8 characters long and include an uppercase letter, "
+                "lowercase letter, number, and special character."
+            ),
+        )
+
+    user.hashed_password = hash_password(data.new_password)
+    db.commit()
+
+    send_password_changed_notification(email=user.email, username=user.username)
+
+    return {"message": "Password has been reset successfully. You can now log in."}

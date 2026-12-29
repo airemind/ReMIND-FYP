@@ -45,6 +45,20 @@ export const logoutUser = async () => {
   return data;
 };
 
+/* FORGOT PASSWORD */
+
+export const forgotPassword = async (email) => {
+  const { data } = await axiosInstance.post('/auth/forgot-password', { email });
+  return data;
+};
+
+/* RESET PASSWORD */
+
+export const resetPassword = async (payload) => {
+  const { data } = await axiosInstance.post('/auth/reset-password', payload);
+  return data;
+};
+
 /* TOKEN */
 
 export const saveToken = (token) => {

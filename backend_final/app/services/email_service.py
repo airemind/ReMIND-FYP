@@ -94,3 +94,31 @@ def send_password_changed_notification(email: str, username: str) -> bool:
     """
     return send_brevo_email(email, subject, html_content)
 
+
+def send_password_reset_email(to_email: str, username: str, reset_link: str) -> bool:
+    subject = "ReMIND - Reset your password"
+    html_content = f"""
+    <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #0f172a; max-width: 560px;">
+      <h2 style="color: #4f46e5;">Reset Your Password</h2>
+      <p>Hi {username},</p>
+      <p>We received a request to reset the password for your ReMIND account. Click the button
+      below to choose a new password. This link will expire in <strong>30 minutes</strong>.</p>
+      <p style="margin: 24px 0;">
+        <a
+          href="{reset_link}"
+          style="display: inline-block; background: #4f46e5; color: #ffffff; text-decoration: none; padding: 12px 24px; border-radius: 999px; font-weight: 600;"
+        >
+          Reset Password
+        </a>
+      </p>
+      <p style="font-size: 13px; color: #64748b;">
+        If the button does not work, copy and paste this link into your browser:<br />
+        <a href="{reset_link}">{reset_link}</a>
+      </p>
+      <p style="font-size: 13px; color: #64748b;">
+        If you did not request a password reset, you can safely ignore this email.
+      </p>
+    </div>
+    """
+    return send_brevo_email(to_email, subject, html_content)
+

@@ -13,6 +13,7 @@ import {
 } from 'react-icons/fi';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { forgotPassword } from '../middleware/authMiddleware';
 import { changeEmail, changePassword } from '../middleware/userMiddleware';
 import logoDark from '../assets/images/logo-dark.png';
 import logoLight from '../assets/images/logo-light.png';
@@ -75,6 +76,33 @@ const Settings = () => {
   const [passwordLoading, setPasswordLoading] = useState(false);
   const [passwordMessage, setPasswordMessage] = useState('');
   const [passwordError, setPasswordError] = useState('');
+  const [resetLoading, setResetLoading] = useState(false);
+
+  const handleSendResetLink = async () => {
+    setPasswordError('');
+    setPasswordMessage('');
+
+    const targetEmail = currentEmail || user?.email;
+    if (!targetEmail) {
+      setPasswordError('No email address found for your account.');
+      return;
+    }
+
+    try {
+      setResetLoading(true);
+      const res = await forgotPassword(targetEmail.trim().toLowerCase());
+      setPasswordMessage(
+        res?.message ||
+          'If an account exists with that email, a password reset link has been sent.'
+      );
+    } catch (err) {
+      setPasswordError(
+        err?.response?.data?.detail || err?.message || 'Failed to send reset link.'
+      );
+    } finally {
+      setResetLoading(false);
+    }
+  };
 
   const handleChangeEmail = async (e) => {
     e.preventDefault();
@@ -369,6 +397,17 @@ const Settings = () => {
 
                 <button type="submit" className="settings-primary-btn" disabled={passwordLoading}>
                   {passwordLoading ? 'Updating Password...' : 'Update Password'}
+                </button>
+
+                <button
+                  type="button"
+                  className="settings-text-link"
+                  onClick={handleSendResetLink}
+                  disabled={resetLoading}
+                >
+                  {resetLoading
+                    ? 'Sending reset link...'
+                    : 'Forgot your current password? Send a reset link'}
                 </button>
               </form>
             </section>

@@ -8,6 +8,7 @@ import AdminPortal from './pages/AdminPortal';
 import Dashboard from './pages/Dashboard';
 import LandingPage from './pages/LandingPage';
 import Login from './pages/Login';
+import ResetPassword from './pages/ResetPassword';
 import Settings from './pages/Settings';
 import Signup from './pages/Signup';
 import TermsConditions from './pages/TermsConditions';
@@ -24,6 +25,7 @@ function App() {
             {/* Public */}
             <Route path="/" element={<LandingPage />} />
             <Route path="/terms" element={<TermsConditions />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
 
             <Route
               path="/login"
