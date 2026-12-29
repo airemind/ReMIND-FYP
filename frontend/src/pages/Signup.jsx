@@ -6,8 +6,7 @@ import logoDark from '../assets/images/logo-dark.png';
 import logoLight from '../assets/images/logo-light.png';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
-import { checkAvailability, signupUser } from '../middleware/authMiddleware';
-import { saveProfileSetup } from '../middleware/profileMiddleware';
+import { checkAvailability, resendVerification, signupUser } from '../middleware/authMiddleware';
 import { getFriendlyError } from '../utils/errorMessage';
 import '../styles/Signup.css';
 
@@ -24,6 +23,10 @@ const Signup = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [verificationSent, setVerificationSent] = useState(false);
+  const [verificationEmail, setVerificationEmail] = useState('');
+  const [resendMessage, setResendMessage] = useState('');
+  const [resendLoading, setResendLoading] = useState(false);
 
   const logo = theme === 'light' ? logoLight : logoDark;
 
@@ -75,31 +78,36 @@ const Signup = () => {
 
   /* COMPLETE PROFILE */
 
-  const handleProfileComplete = async (profileData) => {
+  const handleProfileComplete = async () => {
     try {
       setLoading(true);
+      setError('');
 
       await signupUser(pendingPatientData);
 
-      await login({
-        username: pendingPatientData.email,
-        password: pendingPatientData.password
-      });
-
-      await saveProfileSetup(profileData);
-
+      setVerificationEmail(pendingPatientData.email);
+      setVerificationSent(true);
       setShowProfileSetup(false);
       setPendingPatientData(null);
-
-      navigate('/dashboard', {
-        replace: true
-      });
     } catch (error) {
       console.error(error);
 
-      setError(getFriendlyError(error, 'Failed to complete profile setup. Please try again.'));
+      setError(getFriendlyError(error, 'Failed to create account. Please try again.'));
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleResend = async () => {
+    try {
+      setResendLoading(true);
+      setResendMessage('');
+      const res = await resendVerification(verificationEmail);
+      setResendMessage(res?.message || 'Verification link sent again. Please check your inbox.');
+    } catch (err) {
+      setResendMessage(getFriendlyError(err, 'Failed to resend verification email.'));
+    } finally {
+      setResendLoading(false);
     }
   };
 
@@ -123,8 +131,50 @@ const Signup = () => {
               <span className="auth-logo-text">ReMIND</span>
             </div>
 
-            <h1 className="auth-heading">Create your account</h1>
-            <p className="auth-subheading">Start preserving and reconstructing meaningful memories.</p>
+            {verificationSent ? (
+              <>
+                <h1 className="auth-heading">Verify your email</h1>
+                <p className="auth-subheading">
+                  We sent a verification link to <strong>{verificationEmail}</strong>. Please open
+                  the link in your inbox to activate your account before signing in.
+                </p>
+
+                {resendMessage && (
+                  <p className="login-success" style={{ marginBottom: '14px' }}>
+                    {resendMessage}
+                  </p>
+                )}
+
+                <div className="signup-form">
+                  <button
+                    type="button"
+                    className="signup-primary-btn"
+                    onClick={() => navigate('/login')}
+                  >
+                    Go to Sign In
+                  </button>
+                  <button
+                    type="button"
+                    className="settings-text-link"
+                    onClick={handleResend}
+                    disabled={resendLoading}
+                    style={{
+                      background: 'transparent',
+                      border: 'none',
+                      cursor: 'pointer',
+                      fontSize: '13.5px',
+                      fontWeight: 600,
+                      color: '#60a5fa'
+                    }}
+                  >
+                    {resendLoading ? 'Resending...' : 'Did not receive the email? Resend link'}
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <h1 className="auth-heading">Create your account</h1>
+                <p className="auth-subheading">Start preserving and reconstructing meaningful memories.</p>
 
             <form className="signup-form" onSubmit={handleSignup}>
               <div className="auth-field">
@@ -198,6 +248,8 @@ const Signup = () => {
                 Sign In
               </span>
             </p>
+              </>
+            )}
           </div>
         </div>
       </div>

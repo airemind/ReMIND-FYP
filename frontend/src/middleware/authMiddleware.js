@@ -59,6 +59,20 @@ export const resetPassword = async (payload) => {
   return data;
 };
 
+/* VERIFY EMAIL */
+
+export const verifyEmail = async (token) => {
+  const { data } = await axiosInstance.post('/auth/verify-email', { token });
+  return data;
+};
+
+/* RESEND VERIFICATION EMAIL */
+
+export const resendVerification = async (email) => {
+  const { data } = await axiosInstance.post('/auth/resend-verification', { email });
+  return data;
+};
+
 /* TOKEN */
 
 export const saveToken = (token) => {

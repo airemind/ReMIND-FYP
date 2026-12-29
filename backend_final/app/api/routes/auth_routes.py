@@ -9,6 +9,7 @@ from app.auth.password_manager import hash_password
 from app.services.email_service import (
     send_password_changed_notification,
     send_password_reset_email,
+    send_verification_email,
 )
 from app.schemas.user_schema import (
     UserRegister,
@@ -57,13 +58,97 @@ def check_availability(data: AvailabilityCheck, db: Session = Depends(get_db)):
     return {"available": True}
 
 
+def _build_origin(request: Request) -> str:
+    return (
+        request.headers.get("origin")
+        or settings.REACT_BASE_URL
+        or settings.REACT_BASE_URL_ALTERNATIVE
+        or "http://localhost:3000"
+    ).rstrip("/")
+
+
+def _send_user_verification(user, request: Request) -> bool:
+    expire = datetime.now(timezone.utc) + timedelta(hours=24)
+    verify_token = jwt.encode(
+        {
+            "sub": str(user.id),
+            "email": user.email,
+            "type": "email_verification",
+            "exp": expire,
+        },
+        settings.SECRET_KEY,
+        algorithm=settings.ALGORITHM,
+    )
+    verify_link = f"{_build_origin(request)}/verify-email?token={verify_token}"
+    return send_verification_email(
+        to_email=user.email,
+        username=user.username,
+        verify_link=verify_link,
+    )
+
+
 # REGISTER
 @router.post("/register", response_model=UserResponse)
-def register(user: UserRegister, db: Session = Depends(get_db)):
+def register(user: UserRegister, request: Request, db: Session = Depends(get_db)):
     created_user = register_user(db, user)
     if not created_user:
         raise HTTPException(status_code=400, detail="User already exists")
+    _send_user_verification(created_user, request)
     return created_user
+
+
+class VerifyEmailRequest(BaseModel):
+    token: str
+
+
+class ResendVerificationRequest(BaseModel):
+    email: str
+
+
+# VERIFY EMAIL
+@router.post("/verify-email")
+def verify_email(data: VerifyEmailRequest, db: Session = Depends(get_db)):
+    try:
+        payload = jwt.decode(
+            data.token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM]
+        )
+    except JWTError:
+        raise HTTPException(
+            status_code=400, detail="Invalid or expired verification link."
+        )
+
+    if payload.get("type") != "email_verification":
+        raise HTTPException(status_code=400, detail="Invalid verification token.")
+
+    email = payload.get("email")
+    user = get_user_by_email(db, email) if email else None
+    if not user:
+        raise HTTPException(status_code=404, detail="User account not found.")
+
+    if not user.is_verified:
+        user.is_verified = True
+        db.commit()
+
+    return {"message": "Email verified successfully. You can now sign in."}
+
+
+# RESEND VERIFICATION EMAIL
+@router.post("/resend-verification")
+def resend_verification(
+    data: ResendVerificationRequest,
+    request: Request,
+    db: Session = Depends(get_db),
+):
+    email = data.email.strip().lower()
+    user = get_user_by_email(db, email)
+    generic_message = (
+        "If an unverified account exists with that email, a new verification link has been sent."
+    )
+    if not user or user.is_verified:
+        return {"message": generic_message, "email_sent": False}
+
+    email_sent = _send_user_verification(user, request)
+    return {"message": generic_message, "email_sent": email_sent}
 
 
 # LOGIN

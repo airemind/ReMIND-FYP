@@ -122,3 +122,32 @@ def send_password_reset_email(to_email: str, username: str, reset_link: str) -> 
     """
     return send_brevo_email(to_email, subject, html_content)
 
+
+def send_verification_email(to_email: str, username: str, verify_link: str) -> bool:
+    subject = "ReMIND - Verify your email address"
+    html_content = f"""
+    <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #0f172a; max-width: 560px;">
+      <h2 style="color: #4f46e5;">Verify Your Email</h2>
+      <p>Hi {username},</p>
+      <p>Welcome to <strong>ReMIND</strong>! Please verify your email address by clicking the
+      button below to activate your account and sign in. This link expires in
+      <strong>24 hours</strong>.</p>
+      <p style="margin: 24px 0;">
+        <a
+          href="{verify_link}"
+          style="display: inline-block; background: #4f46e5; color: #ffffff; text-decoration: none; padding: 12px 24px; border-radius: 999px; font-weight: 600;"
+        >
+          Verify Email
+        </a>
+      </p>
+      <p style="font-size: 13px; color: #64748b;">
+        If the button does not work, copy and paste this link into your browser:<br />
+        <a href="{verify_link}">{verify_link}</a>
+      </p>
+      <p style="font-size: 13px; color: #64748b;">
+        If you did not create a ReMIND account, you can safely ignore this email.
+      </p>
+    </div>
+    """
+    return send_brevo_email(to_email, subject, html_content)
+

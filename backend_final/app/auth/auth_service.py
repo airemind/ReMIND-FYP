@@ -58,6 +58,13 @@ def login_user(db: Session, identifier: str, password: str):
     if not verify_password(password, user.hashed_password):
         return None
 
+    # EMAIL VERIFICATION CHECK (skip for OAuth users)
+    if not user.is_verified and not user.oauth_provider:
+        raise HTTPException(
+            status_code=403,
+            detail="Please verify your email address before logging in. Check your inbox for the verification link.",
+        )
+
     # JWT TOKEN
     token = create_access_token(
         data={"sub": str(user.id), "role": user.role, "email": user.email}

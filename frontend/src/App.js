@@ -11,6 +11,7 @@ import Login from './pages/Login';
 import ResetPassword from './pages/ResetPassword';
 import Settings from './pages/Settings';
 import Signup from './pages/Signup';
+import VerifyEmail from './pages/VerifyEmail';
 import TermsConditions from './pages/TermsConditions';
 
 import ProtectedRoute from './routes/ProtectedRoute';
@@ -26,6 +27,7 @@ function App() {
             <Route path="/" element={<LandingPage />} />
             <Route path="/terms" element={<TermsConditions />} />
             <Route path="/reset-password" element={<ResetPassword />} />
+            <Route path="/verify-email" element={<VerifyEmail />} />
 
             <Route
               path="/login"
