@@ -9,10 +9,7 @@ import {
   FiMenu,
   FiMessageSquare,
   FiMic,
-  FiMoon,
-  FiSettings,
   FiShield,
-  FiSun,
   FiUsers,
   FiX
 } from 'react-icons/fi';
@@ -88,7 +85,7 @@ const pillars = [
 ];
 
 const LandingPage = () => {
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -148,26 +145,6 @@ const LandingPage = () => {
           </nav>
 
           <div className="landing-nav-actions">
-            <button
-              type="button"
-              className="landing-theme-btn"
-              onClick={() => navigate('/settings')}
-              aria-label="Open Settings"
-              title="Settings"
-            >
-              <FiSettings size={18} />
-            </button>
-
-            <button
-              type="button"
-              className="landing-theme-btn"
-              onClick={toggleTheme}
-              aria-label={`Switch theme (current: ${theme})`}
-              title={`Theme: ${theme}`}
-            >
-              {theme === 'light' ? <FiMoon size={18} /> : <FiSun size={18} className="sun-icon" />}
-            </button>
-
             <button type="button" className="landing-btn-ghost" onClick={() => navigate('/login')}>
               Log In
             </button>
@@ -509,9 +486,6 @@ const LandingPage = () => {
                 </li>
                 <li>
                   <Link to="/login">Log In</Link>
-                </li>
-                <li>
-                  <Link to="/settings">Settings</Link>
                 </li>
                 <li>
                   <button type="button" onClick={() => setShowHelp(true)}>

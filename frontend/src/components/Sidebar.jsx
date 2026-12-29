@@ -8,8 +8,12 @@ import {
   FiMoreVertical,
   FiPlus,
   FiSearch,
+  FiUser,
   FiX
 } from 'react-icons/fi';
+
+import { useAuth } from '../context/AuthContext';
+import ProfileDropdown from './ProfileDropdown';
 
 import '../styles/Sidebar.css';
 
@@ -87,12 +91,25 @@ const Sidebar = ({
   closeMobileSidebar = () => {},
   toggleMobileSidebar = () => {}
 }) => {
+  const { user } = useAuth();
   const [editingId, setEditingId] = useState(null);
   const [tempTitle, setTempTitle] = useState('');
   const [chatToDelete, setChatToDelete] = useState(null);
   const [openMenuId, setOpenMenuId] = useState(null);
   const [menuAnchor, setMenuAnchor] = useState(null); // DOMRect of the ⋮ button
   const [pinnedIds, setPinnedIds] = useState(loadPins);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const profileRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (profileRef.current && !profileRef.current.contains(event.target)) {
+        setProfileOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const isMobile = window.innerWidth <= 768;
 
@@ -283,6 +300,39 @@ const Sidebar = ({
             </div>
           </>
         )}
+
+        {/* Bottom-left user avatar + dropdown (ChatGPT style) */}
+        <div
+          className={`sidebar-footer ${isCollapsed && !isMobile ? 'collapsed' : ''}`}
+          ref={profileRef}
+        >
+          {profileOpen && (
+            <ProfileDropdown
+              onClose={() => {
+                setProfileOpen(false);
+                if (isMobile) closeMobileSidebar();
+              }}
+            />
+          )}
+
+          <button
+            type="button"
+            className="sidebar-avatar-btn"
+            onClick={() => setProfileOpen((prev) => !prev)}
+            aria-label="Open account menu"
+            aria-expanded={profileOpen}
+          >
+            <span className="sidebar-avatar-circle">
+              <FiUser size={16} />
+            </span>
+            {(!isCollapsed || isMobile) && (
+              <span className="sidebar-avatar-meta">
+                <span className="sidebar-avatar-name">{user?.username || 'Account'}</span>
+                <span className="sidebar-avatar-sub">Settings &amp; Logout</span>
+              </span>
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Portal Dropdown */}

@@ -24,7 +24,6 @@ function App() {
             {/* Public */}
             <Route path="/" element={<LandingPage />} />
             <Route path="/terms" element={<TermsConditions />} />
-            <Route path="/settings" element={<Settings />} />
 
             <Route
               path="/login"
@@ -59,6 +58,15 @@ function App() {
               element={
                 <ProtectedRoute>
                   <Dashboard />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/settings"
+              element={
+                <ProtectedRoute>
+                  <Settings />
                 </ProtectedRoute>
               }
             />
