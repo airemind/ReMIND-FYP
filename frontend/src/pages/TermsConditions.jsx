@@ -4,7 +4,7 @@ import { useTheme } from '../context/ThemeContext';
 import '../styles/TermsConditions.css';
 import logoLight from '../assets/images/logo-light.png';
 import logoDark from '../assets/images/logo-dark.png';
-import { FiMoon, FiSun, FiHelpCircle } from 'react-icons/fi';
+import { FiMoon, FiSun, FiHelpCircle, FiArrowLeft } from 'react-icons/fi';
 
 const TermsConditions = () => {
   const { theme, toggleTheme } = useTheme();
@@ -18,7 +18,7 @@ const TermsConditions = () => {
     <>
       <div className={`page ${showHelp ? 'blur-active' : ''}`}>
         <header className="header">
-          <div className="logo">
+          <div className="logo" onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
             <img
               src={theme === 'dark' ? logoDark : logoLight}
               alt="ReMIND Logo"
@@ -29,6 +29,14 @@ const TermsConditions = () => {
           </div>
 
           <div className="header-actions">
+            <button
+              type="button"
+              className="back-home-button"
+              onClick={() => navigate('/')}
+            >
+              <FiArrowLeft size={16} />
+              <span>Home</span>
+            </button>
             <div className="theme-toggle-container" onClick={toggleTheme}>
               {theme === 'light' ? (
                 <FiMoon className="theme-toggle-icon" />

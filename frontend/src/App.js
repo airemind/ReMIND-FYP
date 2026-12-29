@@ -6,6 +6,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminPortal from './pages/AdminPortal';
 import Dashboard from './pages/Dashboard';
+import LandingPage from './pages/LandingPage';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import TermsConditions from './pages/TermsConditions';
@@ -20,7 +21,8 @@ function App() {
         <Router>
           <Routes>
             {/* Public */}
-            <Route path="/" element={<TermsConditions />} />
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/terms" element={<TermsConditions />} />
 
             <Route
               path="/login"
@@ -69,7 +71,7 @@ function App() {
             />
 
             {/* 404 */}
-            <Route path="*" element={<TermsConditions />} />
+            <Route path="*" element={<LandingPage />} />
           </Routes>
         </Router>
       </AuthProvider>
