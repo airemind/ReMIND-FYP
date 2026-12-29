@@ -281,6 +281,11 @@ body.default .attachment-icon {
   color: #e2e8f0;
 }
 
+body.default .attachment-icon:hover {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
 body.default .attachment-item small {
   color: #94a3b8;
 }
