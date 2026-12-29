@@ -33,45 +33,81 @@ const TermsConditions = () => {
         </header>
 
         <main className="content">
-          <div className="terms-card">
-            <span className="terms-eyebrow">Legal &amp; Guidelines</span>
-            <h1 className="title">Terms &amp; Conditions</h1>
-            <p className="terms-subtitle">
-              Please review the following terms carefully before using the ReMIND platform.
-            </p>
+          <span className="terms-eyebrow">Legal &amp; Guidelines</span>
+          <h1 className="title">Terms &amp; Conditions</h1>
+          <p className="terms-subtitle">
+            Please read these Terms &amp; Conditions carefully before accessing or using the ReMIND
+            platform. By creating an account or continuing to use our services, you agree to be
+            bound by these terms.
+          </p>
 
-            <ol className="terms-list">
-              <li>
-                <span>User must log in to start using the app.</span>
-              </li>
-              <li>
-                <span>
-                  Please cooperate with the steps required during your session. If you are new,{' '}
-                  <span className="link" onClick={() => navigate('/signup')}>
-                    Get Started
-                  </span>{' '}
-                  here.
-                </span>
-              </li>
-              <li>
-                <span>
-                  We apologize in advance if you face any inconvenience, as this is a beta version.
-                </span>
-              </li>
-              <li>
-                <span>Your personal information is secured and end-to-end encrypted.</span>
-              </li>
-              <li>
-                <span>
-                  AI can make mistakes, please double check before reaching any final conclusion.
-                </span>
-              </li>
-            </ol>
+          <ol className="terms-list">
+            <li>
+              <span>
+                <strong>Account Access &amp; Security:</strong> Authentication is required to access
+                the platform. You are responsible for maintaining the confidentiality of your login
+                credentials and for all activity conducted under your account. If you are new to
+                ReMIND, you may{' '}
+                <span className="link" onClick={() => navigate('/signup')}>
+                  create an account
+                </span>{' '}
+                to begin.
+              </span>
+            </li>
+            <li>
+              <span>
+                <strong>Beta Release &amp; Service Availability:</strong> ReMIND is currently
+                provided as a beta release for research and demonstration purposes. Features may be
+                modified, updated, or temporarily unavailable without prior notice, and the service
+                is provided on an &quot;as is&quot; and &quot;as available&quot; basis.
+              </span>
+            </li>
+            <li>
+              <span>
+                <strong>Privacy &amp; Data Protection:</strong> We prioritize the confidentiality of
+                your personal data, conversations, and uploaded media. Information is protected in
+                transit and at rest using modern security practices and is handled strictly for
+                delivering memory reconstruction features within the platform.
+              </span>
+            </li>
+            <li>
+              <span>
+                <strong>AI Accuracy &amp; Non-Medical Disclaimer:</strong> ReMIND relies on
+                artificial intelligence models that may produce incomplete or inaccurate outputs.
+                All generated content is intended solely as supportive assistance and does not
+                constitute medical, clinical, or professional advice. Always verify critical
+                information independently.
+              </span>
+            </li>
+            <li>
+              <span>
+                <strong>Acceptable Use:</strong> You agree to use ReMIND lawfully and responsibly.
+                You must not upload malicious files, infringe upon the privacy or rights of others,
+                attempt to reverse-engineer or disrupt system services, or misuse the platform for
+                unauthorized purposes.
+              </span>
+            </li>
+            <li>
+              <span>
+                <strong>Intellectual Property:</strong> All platform software, branding, interface
+                designs, and underlying workflows remain the intellectual property of the ReMIND
+                team. You retain ownership of the personal content and media you upload to your
+                account.
+              </span>
+            </li>
+            <li>
+              <span>
+                <strong>Limitation of Liability:</strong> To the fullest extent permitted by law,
+                ReMIND and its developers shall not be liable for any indirect, incidental, or
+                consequential damages arising from your use of the platform, temporary downtime, or
+                reliance on AI-generated responses.
+              </span>
+            </li>
+          </ol>
 
-            <div className="terms-warning">
-              By using our product, you hereby accept our above mentioned{' '}
-              <span className="highlight">Terms &amp; Conditions</span>.
-            </div>
+          <div className="terms-warning">
+            By accessing or using ReMIND, you acknowledge that you have read, understood, and agreed
+            to these <span className="highlight">Terms &amp; Conditions</span>.
           </div>
         </main>
 

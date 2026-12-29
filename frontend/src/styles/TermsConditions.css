@@ -116,7 +116,7 @@ body.dark .logo-text {
   transform: scaleX(1);
 }
 
-/* Main Card */
+/* Main Content */
 
 .content {
   flex: 1;
@@ -125,32 +125,10 @@ body.dark .logo-text {
   margin: 0 auto;
   padding: 56px 24px 100px;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
   box-sizing: border-box;
-}
-
-.terms-card {
-  width: 100%;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 24px;
-  padding: 48px 44px;
-  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.06);
-  box-sizing: border-box;
-}
-
-body.default .terms-card {
-  background: rgba(12, 19, 40, 0.85);
-  border-color: rgba(96, 165, 250, 0.2);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(14px);
-}
-
-body.dark .terms-card {
-  background: #1f1f23;
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
 }
 
 .terms-eyebrow {
@@ -442,11 +420,6 @@ body.dark .link {
 
   .content {
     padding: 28px 16px 90px;
-  }
-
-  .terms-card {
-    padding: 28px 20px;
-    border-radius: 20px;
   }
 
   .terms-list {
