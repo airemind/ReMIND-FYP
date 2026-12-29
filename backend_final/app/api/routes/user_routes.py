@@ -5,8 +5,7 @@ from pydantic import BaseModel, EmailStr
 from sqlalchemy.orm import Session
 
 from app.auth.password_manager import hash_password, verify_password
-from app.core.dependencies import get_current_user
-from app.database.db import get_db
+from app.core.dependencies import get_current_user, get_db
 from app.models.user import User
 from app.services.email_service import (
     send_email_changed_notification,

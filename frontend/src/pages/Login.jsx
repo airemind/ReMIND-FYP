@@ -101,13 +101,10 @@ const Login = () => {
       setForgotLoading(true);
       const res = await forgotPassword(forgotEmail.trim().toLowerCase());
       setForgotMessage(
-        res?.message ||
-          'If an account exists with that email, a password reset link has been sent.'
+        res?.message || 'If an account exists with that email, a password reset link has been sent.'
       );
     } catch (err) {
-      setForgotError(
-        err?.response?.data?.detail || err?.message || 'Failed to send reset link.'
-      );
+      setForgotError(err?.response?.data?.detail || err?.message || 'Failed to send reset link.');
     } finally {
       setForgotLoading(false);
     }
@@ -131,7 +128,7 @@ const Login = () => {
             <>
               <h1 className="auth-heading">Forgot password?</h1>
               <p className="auth-subheading">
-                Enter your email address and we will send you a reset link via Brevo.
+                Enter your email address and we will send you a reset link.
               </p>
 
               <form className="login-form" onSubmit={handleForgotSubmit}>

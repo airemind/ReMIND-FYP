@@ -92,13 +92,10 @@ const Settings = () => {
       setResetLoading(true);
       const res = await forgotPassword(targetEmail.trim().toLowerCase());
       setPasswordMessage(
-        res?.message ||
-          'If an account exists with that email, a password reset link has been sent.'
+        res?.message || 'If an account exists with that email, a password reset link has been sent.'
       );
     } catch (err) {
-      setPasswordError(
-        err?.response?.data?.detail || err?.message || 'Failed to send reset link.'
-      );
+      setPasswordError(err?.response?.data?.detail || err?.message || 'Failed to send reset link.');
     } finally {
       setResetLoading(false);
     }
@@ -163,7 +160,7 @@ const Settings = () => {
       setConfirmPassword('');
       setPasswordMessage(
         res?.email_notification_sent
-          ? 'Password updated. A security alert has been sent via Brevo.'
+          ? 'Password updated. A security alert has been sent.'
           : 'Password updated successfully.'
       );
     } catch (err) {
@@ -186,11 +183,7 @@ const Settings = () => {
           <span className="settings-logo-text">ReMIND</span>
         </button>
 
-        <button
-          type="button"
-          className="settings-back-btn"
-          onClick={() => navigate(backTarget)}
-        >
+        <button type="button" className="settings-back-btn" onClick={() => navigate(backTarget)}>
           <FiArrowLeft size={16} />
           <span>{backLabel}</span>
         </button>
@@ -208,7 +201,9 @@ const Settings = () => {
           <section className="settings-card">
             <div className="settings-section-head">
               <h2>Appearance</h2>
-              <p>Choose your preferred theme. Changes apply immediately and are saved automatically.</p>
+              <p>
+                Choose your preferred theme. Changes apply immediately and are saved automatically.
+              </p>
             </div>
 
             <div className="theme-options-grid">
