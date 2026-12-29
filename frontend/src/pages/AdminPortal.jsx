@@ -4,8 +4,8 @@ import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import { adminLogin } from '../middleware/adminMiddleware';
 
-import logoDark from '../assets/images/ReMIND-LOGO-DARK.png';
-import logoLight from '../assets/images/ReMIND-LOGO-LIGHT.png';
+import logoDark from '../assets/images/logo-dark.png';
+import logoLight from '../assets/images/logo-light.png';
 
 import '../styles/AdminPortal.css';
 
