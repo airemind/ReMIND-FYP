@@ -359,13 +359,6 @@ const LandingPage = () => {
                   <div className={`landing-feature-icon ${item.accent}`}>{item.icon}</div>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
-                  <div className="landing-tag-row">
-                    {item.tags.map((tag) => (
-                      <span key={tag} className="landing-tag">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
                 </article>
               ))}
             </div>
