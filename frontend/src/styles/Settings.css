@@ -525,6 +525,221 @@ body.dark .settings-outline-btn {
   transform: scaleX(1);
 }
 
+/* Account Security Forms */
+
+.settings-account-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.settings-account-grid .settings-card {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-section-head.with-icon {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.settings-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(79, 70, 229, 0.12);
+  color: #4f46e5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+body.default .settings-card-icon {
+  background: rgba(59, 130, 246, 0.18);
+  color: #93c5fd;
+}
+
+body.dark .settings-card-icon {
+  background: rgba(129, 140, 248, 0.18);
+  color: #c7d2fe;
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.settings-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+body.default .settings-field label {
+  color: #cbd5e1;
+}
+
+body.dark .settings-field label {
+  color: #d4d4d8;
+}
+
+.settings-password-wrap {
+  position: relative;
+}
+
+.settings-password-wrap .settings-input {
+  padding-right: 42px;
+}
+
+.settings-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.settings-input:focus {
+  border-color: #4f46e5;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+}
+
+body.default .settings-input {
+  background: rgba(6, 10, 23, 0.72);
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #f8fafc;
+}
+
+body.default .settings-input::placeholder {
+  color: #64748b;
+}
+
+body.default .settings-input:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+}
+
+body.dark .settings-input {
+  background: #141416;
+  border-color: #3f3f46;
+  color: #f8fafc;
+}
+
+body.dark .settings-input:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2);
+}
+
+.settings-eye-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.settings-eye-btn:hover {
+  color: #4f46e5;
+}
+
+body.default .settings-eye-btn:hover {
+  color: #93c5fd;
+}
+
+.settings-alert {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.settings-alert.error {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.24);
+}
+
+.settings-alert.success {
+  color: #16a34a;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.24);
+}
+
+body.default .settings-alert.success,
+body.dark .settings-alert.success {
+  color: #4ade80;
+}
+
+.settings-primary-btn {
+  margin-top: auto;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #4f46e5, #6366f1 55%, #3b82f6);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.3);
+  transition: box-shadow 0.25s ease;
+}
+
+.settings-primary-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #3730a3, #4f46e5 55%, #2563eb);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s ease;
+  z-index: -1;
+}
+
+.settings-primary-btn:hover:not(:disabled) {
+  box-shadow: 0 14px 28px rgba(59, 130, 246, 0.42);
+}
+
+.settings-primary-btn:hover:not(:disabled)::before {
+  transform: scaleX(1);
+}
+
+.settings-primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 @media (max-width: 780px) {
   .settings-header {
     padding: 0 18px;
@@ -534,7 +749,8 @@ body.dark .settings-outline-btn {
     padding: 24px 18px;
   }
 
-  .theme-options-grid {
+  .theme-options-grid,
+  .settings-account-grid {
     grid-template-columns: 1fr;
   }
 

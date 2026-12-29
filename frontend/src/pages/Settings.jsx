@@ -1,8 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FiArrowLeft, FiCheck, FiDroplet, FiMoon, FiSun } from 'react-icons/fi';
+import {
+  FiArrowLeft,
+  FiCheck,
+  FiDroplet,
+  FiEye,
+  FiEyeOff,
+  FiLock,
+  FiMail,
+  FiMoon,
+  FiSun
+} from 'react-icons/fi';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { changeEmail, changePassword } from '../middleware/userMiddleware';
 import logoDark from '../assets/images/logo-dark.png';
 import logoLight from '../assets/images/logo-light.png';
 import '../styles/Settings.css';
@@ -34,6 +45,8 @@ const THEME_OPTIONS = [
   }
 ];
 
+const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+
 const Settings = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -42,6 +55,95 @@ const Settings = () => {
   const logo = theme === 'light' ? logoLight : logoDark;
   const backTarget = user ? '/dashboard' : '/';
   const backLabel = user ? 'Back to Dashboard' : 'Back to Home';
+
+  /* Change Email State */
+  const [currentEmail, setCurrentEmail] = useState(user?.email || '');
+  const [newEmail, setNewEmail] = useState('');
+  const [emailPassword, setEmailPassword] = useState('');
+  const [showEmailPassword, setShowEmailPassword] = useState(false);
+  const [emailLoading, setEmailLoading] = useState(false);
+  const [emailMessage, setEmailMessage] = useState('');
+  const [emailError, setEmailError] = useState('');
+
+  /* Change Password State */
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [passwordLoading, setPasswordLoading] = useState(false);
+  const [passwordMessage, setPasswordMessage] = useState('');
+  const [passwordError, setPasswordError] = useState('');
+
+  const handleChangeEmail = async (e) => {
+    e.preventDefault();
+    setEmailError('');
+    setEmailMessage('');
+
+    if (!newEmail.trim()) {
+      setEmailError('Please enter a new email address.');
+      return;
+    }
+
+    try {
+      setEmailLoading(true);
+      const res = await changeEmail({
+        new_email: newEmail.trim().toLowerCase(),
+        current_password: emailPassword
+      });
+      setCurrentEmail(res?.user?.email || newEmail.trim().toLowerCase());
+      setNewEmail('');
+      setEmailPassword('');
+      setEmailMessage(
+        res?.email_notification_sent
+          ? 'Email updated. A confirmation has been sent via Brevo.'
+          : 'Email updated successfully.'
+      );
+    } catch (err) {
+      setEmailError(err?.response?.data?.detail || err?.message || 'Failed to update email.');
+    } finally {
+      setEmailLoading(false);
+    }
+  };
+
+  const handleChangePassword = async (e) => {
+    e.preventDefault();
+    setPasswordError('');
+    setPasswordMessage('');
+
+    if (!PASSWORD_REGEX.test(newPassword)) {
+      setPasswordError(
+        'Password must be at least 8 characters and include uppercase, lowercase, a number, and a special character.'
+      );
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      setPasswordError('New password and confirmation do not match.');
+      return;
+    }
+
+    try {
+      setPasswordLoading(true);
+      const res = await changePassword({
+        current_password: currentPassword,
+        new_password: newPassword
+      });
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmPassword('');
+      setPasswordMessage(
+        res?.email_notification_sent
+          ? 'Password updated. A security alert has been sent via Brevo.'
+          : 'Password updated successfully.'
+      );
+    } catch (err) {
+      setPasswordError(err?.response?.data?.detail || err?.message || 'Failed to update password.');
+    } finally {
+      setPasswordLoading(false);
+    }
+  };
 
   return (
     <div className="settings-page">
@@ -71,9 +173,10 @@ const Settings = () => {
           <div className="settings-title-block">
             <span className="settings-eyebrow">Preferences</span>
             <h1>Settings</h1>
-            <p>Customize how ReMIND looks and feels across every page.</p>
+            <p>Customize how ReMIND looks and manage your account security.</p>
           </div>
 
+          {/* APPEARANCE */}
           <section className="settings-card">
             <div className="settings-section-head">
               <h2>Appearance</h2>
@@ -124,6 +227,153 @@ const Settings = () => {
             </div>
           </section>
 
+          {/* ACCOUNT SECURITY: EMAIL & PASSWORD */}
+          <div className="settings-account-grid">
+            <section className="settings-card">
+              <div className="settings-section-head with-icon">
+                <span className="settings-card-icon">
+                  <FiMail size={18} />
+                </span>
+                <div>
+                  <h2>Change Email</h2>
+                  <p>
+                    Current: <strong>{currentEmail || 'Not available'}</strong>
+                  </p>
+                </div>
+              </div>
+
+              <form className="settings-form" onSubmit={handleChangeEmail}>
+                <div className="settings-field">
+                  <label htmlFor="settings-new-email">New Email Address</label>
+                  <input
+                    id="settings-new-email"
+                    type="email"
+                    className="settings-input"
+                    placeholder="new.email@example.com"
+                    value={newEmail}
+                    onChange={(e) => setNewEmail(e.target.value)}
+                  />
+                </div>
+
+                <div className="settings-field">
+                  <label htmlFor="settings-email-password">Current Password</label>
+                  <div className="settings-password-wrap">
+                    <input
+                      id="settings-email-password"
+                      type={showEmailPassword ? 'text' : 'password'}
+                      className="settings-input"
+                      placeholder="Confirm with your password"
+                      value={emailPassword}
+                      onChange={(e) => setEmailPassword(e.target.value)}
+                    />
+                    <button
+                      type="button"
+                      className="settings-eye-btn"
+                      onClick={() => setShowEmailPassword((prev) => !prev)}
+                      aria-label={showEmailPassword ? 'Hide password' : 'Show password'}
+                    >
+                      {showEmailPassword ? <FiEyeOff size={16} /> : <FiEye size={16} />}
+                    </button>
+                  </div>
+                </div>
+
+                {emailError && <p className="settings-alert error">{emailError}</p>}
+                {emailMessage && <p className="settings-alert success">{emailMessage}</p>}
+
+                <button type="submit" className="settings-primary-btn" disabled={emailLoading}>
+                  {emailLoading ? 'Updating Email...' : 'Update Email'}
+                </button>
+              </form>
+            </section>
+
+            <section className="settings-card">
+              <div className="settings-section-head with-icon">
+                <span className="settings-card-icon">
+                  <FiLock size={18} />
+                </span>
+                <div>
+                  <h2>Change Password</h2>
+                  <p>Use at least 8 characters with uppercase, lowercase, number &amp; symbol.</p>
+                </div>
+              </div>
+
+              <form className="settings-form" onSubmit={handleChangePassword}>
+                <div className="settings-field">
+                  <label htmlFor="settings-current-password">Current Password</label>
+                  <div className="settings-password-wrap">
+                    <input
+                      id="settings-current-password"
+                      type={showCurrentPassword ? 'text' : 'password'}
+                      className="settings-input"
+                      placeholder="Enter current password"
+                      value={currentPassword}
+                      onChange={(e) => setCurrentPassword(e.target.value)}
+                    />
+                    <button
+                      type="button"
+                      className="settings-eye-btn"
+                      onClick={() => setShowCurrentPassword((prev) => !prev)}
+                      aria-label={showCurrentPassword ? 'Hide password' : 'Show password'}
+                    >
+                      {showCurrentPassword ? <FiEyeOff size={16} /> : <FiEye size={16} />}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="settings-field">
+                  <label htmlFor="settings-new-password">New Password</label>
+                  <div className="settings-password-wrap">
+                    <input
+                      id="settings-new-password"
+                      type={showNewPassword ? 'text' : 'password'}
+                      className="settings-input"
+                      placeholder="Create a strong password"
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                    />
+                    <button
+                      type="button"
+                      className="settings-eye-btn"
+                      onClick={() => setShowNewPassword((prev) => !prev)}
+                      aria-label={showNewPassword ? 'Hide password' : 'Show password'}
+                    >
+                      {showNewPassword ? <FiEyeOff size={16} /> : <FiEye size={16} />}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="settings-field">
+                  <label htmlFor="settings-confirm-password">Confirm New Password</label>
+                  <div className="settings-password-wrap">
+                    <input
+                      id="settings-confirm-password"
+                      type={showConfirmPassword ? 'text' : 'password'}
+                      className="settings-input"
+                      placeholder="Re-enter new password"
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                    />
+                    <button
+                      type="button"
+                      className="settings-eye-btn"
+                      onClick={() => setShowConfirmPassword((prev) => !prev)}
+                      aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+                    >
+                      {showConfirmPassword ? <FiEyeOff size={16} /> : <FiEye size={16} />}
+                    </button>
+                  </div>
+                </div>
+
+                {passwordError && <p className="settings-alert error">{passwordError}</p>}
+                {passwordMessage && <p className="settings-alert success">{passwordMessage}</p>}
+
+                <button type="submit" className="settings-primary-btn" disabled={passwordLoading}>
+                  {passwordLoading ? 'Updating Password...' : 'Update Password'}
+                </button>
+              </form>
+            </section>
+          </div>
+
           <section className="settings-card settings-links-card">
             <div className="settings-links-row">
               <div>
@@ -146,4 +396,3 @@ const Settings = () => {
 };
 
 export default Settings;
-

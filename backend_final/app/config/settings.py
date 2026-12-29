@@ -39,6 +39,11 @@ class Settings(BaseSettings):
     # ELEVENLABS
     ELEVENLABS_API_KEY: str = ""
 
+    # BREVO (EMAIL)
+    BREVO_API: str = ""
+    BREVO_API_KEY: str = ""
+    BREVO_SENDER: str = ""
+
     UPLOAD_DIR: str = "uploads/"
 
     model_config = SettingsConfigDict(
