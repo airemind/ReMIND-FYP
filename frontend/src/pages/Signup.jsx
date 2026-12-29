@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { checkAvailability, signupUser } from '../middleware/authMiddleware';
 import { saveProfileSetup } from '../middleware/profileMiddleware';
+import { getFriendlyError } from '../utils/errorMessage';
 import '../styles/Signup.css';
 
 const Signup = () => {
@@ -66,12 +67,7 @@ const Signup = () => {
     } catch (error) {
       console.error(error);
 
-      setError(
-        error?.response?.data?.error ||
-          error?.response?.data?.detail ||
-          error?.message ||
-          'Signup validation failed.'
-      );
+      setError(getFriendlyError(error, 'Unable to validate your account details. Please try again.'));
     } finally {
       setLoading(false);
     }
@@ -101,12 +97,7 @@ const Signup = () => {
     } catch (error) {
       console.error(error);
 
-      setError(
-        error?.response?.data?.error ||
-          error?.response?.data?.detail ||
-          error?.message ||
-          'Failed to complete profile.'
-      );
+      setError(getFriendlyError(error, 'Failed to complete profile setup. Please try again.'));
     } finally {
       setLoading(false);
     }

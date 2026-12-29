@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { useTheme } from '../context/ThemeContext';
 import { adminLogin } from '../middleware/adminMiddleware';
+import { getFriendlyError } from '../utils/errorMessage';
 
 import logoDark from '../assets/images/logo-dark.png';
 import logoLight from '../assets/images/logo-light.png';
@@ -59,7 +60,7 @@ const AdminPortal = () => {
     } catch (error) {
       console.error(error);
 
-      setError(error?.response?.data?.detail || error?.message || 'Admin login failed.');
+      setError(getFriendlyError(error, 'Invalid admin credentials. Please try again.'));
     } finally {
       setLoading(false);
     }

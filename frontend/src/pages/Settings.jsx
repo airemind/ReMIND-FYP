@@ -15,6 +15,7 @@ import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { forgotPassword } from '../middleware/authMiddleware';
 import { changeEmail, changePassword } from '../middleware/userMiddleware';
+import { getFriendlyError } from '../utils/errorMessage';
 import logoDark from '../assets/images/logo-dark.png';
 import logoLight from '../assets/images/logo-light.png';
 import '../styles/Settings.css';
@@ -95,7 +96,7 @@ const Settings = () => {
         res?.message || 'If an account exists with that email, a password reset link has been sent.'
       );
     } catch (err) {
-      setPasswordError(err?.response?.data?.detail || err?.message || 'Failed to send reset link.');
+      setPasswordError(getFriendlyError(err, 'Failed to send reset link. Please try again.'));
     } finally {
       setResetLoading(false);
     }
@@ -126,7 +127,7 @@ const Settings = () => {
           : 'Email updated successfully.'
       );
     } catch (err) {
-      setEmailError(err?.response?.data?.detail || err?.message || 'Failed to update email.');
+      setEmailError(getFriendlyError(err, 'Failed to update email. Please try again.'));
     } finally {
       setEmailLoading(false);
     }
@@ -164,7 +165,7 @@ const Settings = () => {
           : 'Password updated successfully.'
       );
     } catch (err) {
-      setPasswordError(err?.response?.data?.detail || err?.message || 'Failed to update password.');
+      setPasswordError(getFriendlyError(err, 'Failed to update password. Please try again.'));
     } finally {
       setPasswordLoading(false);
     }

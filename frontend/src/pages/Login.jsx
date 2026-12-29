@@ -7,6 +7,7 @@ import logoLight from '../assets/images/logo-light.png';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { forgotPassword } from '../middleware/authMiddleware';
+import { getFriendlyError } from '../utils/errorMessage';
 import '../styles/Login.css';
 
 const Login = () => {
@@ -53,7 +54,9 @@ const Login = () => {
           'Server took too long to respond. The free-tier server was likely asleep, please click Login again now.'
         );
       } else {
-        setError(error?.response?.data?.detail || error.message || 'Login failed.');
+        setError(
+          getFriendlyError(error, 'Invalid credentials. Please check your email and password.')
+        );
       }
     } finally {
       setLoading(false);
@@ -79,7 +82,7 @@ const Login = () => {
     } catch (error) {
       console.error(error);
 
-      setError(error?.response?.data?.detail || error?.message || 'Google login failed.');
+      setError(getFriendlyError(error, 'Google login failed. Please try again.'));
     } finally {
       setLoading(false);
     }
@@ -104,7 +107,7 @@ const Login = () => {
         res?.message || 'If an account exists with that email, a password reset link has been sent.'
       );
     } catch (err) {
-      setForgotError(err?.response?.data?.detail || err?.message || 'Failed to send reset link.');
+      setForgotError(getFriendlyError(err, 'Failed to send reset link. Please try again.'));
     } finally {
       setForgotLoading(false);
     }

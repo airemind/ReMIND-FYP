@@ -5,6 +5,7 @@ import logoDark from '../assets/images/logo-dark.png';
 import logoLight from '../assets/images/logo-light.png';
 import { useTheme } from '../context/ThemeContext';
 import { resetPassword } from '../middleware/authMiddleware';
+import { getFriendlyError } from '../utils/errorMessage';
 import '../styles/Login.css';
 
 const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
@@ -54,9 +55,7 @@ const ResetPassword = () => {
       setNewPassword('');
       setConfirmPassword('');
     } catch (err) {
-      setError(
-        err?.response?.data?.detail || err?.message || 'Failed to reset password.'
-      );
+      setError(getFriendlyError(err, 'Failed to reset password. Please try again.'));
     } finally {
       setLoading(false);
     }
