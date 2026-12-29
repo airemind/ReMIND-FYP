@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { FiClock, FiHeart, FiImage, FiLayers, FiMic, FiShield, FiUsers } from 'react-icons/fi';
 import { useTheme } from '../context/ThemeContext';
-import logoDark from '../assets/images/logo-dark.png';
-import logoLight from '../assets/images/logo-light.png';
+import logoDark from '../assets/images/ReMIND-LOGO-DARK.png';
+import logoLight from '../assets/images/ReMIND-LOGO-LIGHT.png';
 import '../styles/ChatArea.css';
 
 const ChatArea = ({ activeChat, isThinking }) => {

@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { FiArrowLeft, FiCheck, FiDroplet, FiMoon, FiSun } from 'react-icons/fi';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
-import logoDark from '../assets/images/logo-dark.png';
-import logoLight from '../assets/images/logo-light.png';
+import logoDark from '../assets/images/ReMIND-LOGO-DARK.png';
+import logoLight from '../assets/images/ReMIND-LOGO-LIGHT.png';
 import '../styles/Settings.css';
 
 const THEME_OPTIONS = [
